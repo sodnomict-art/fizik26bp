@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физик ЭЕШ - 2026 Бэлтгэл</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        body { font-family: 'Roboto', sans-serif; background-color: #f8fafc; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-md py-4">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold">ЭЕШ 2026 - Физик Бэлтгэл</h1>
+            <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Блюпринт загвар</span>
+        </div>
+    </header>
+
+    <!-- Main Content App Container -->
+    <main id="app" class="flex-grow flex items-center justify-center p-4 sm:p-8 w-full max-w-4xl mx-auto"></main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-slate-500 text-sm">
+        <p>© 2026 оны Физикийн ЭЕШ-ын блюпринт дээр үндэслэн боловсруулав.</p>
+    </footer>
+
+    <script>
+        // Асуултын сан (30 асуулт, блюпринт харьцаагаар)
+        const questions = [
+            // МЕХАНИК (24% ~ 7 асуулт)
+            {
+                category: "Механик",
+                question: "Унаж буй биеийн хурдатгал ямар байх вэ? (Агаарын эсэргүүцлийг тооцохгүй)",
+                options: ["9.8 м/с²", "0 м/с²", "100 м/с²", "Биеийн массаас хамаарна"],
+                answer: 0,
+                explanation: "Дэлхийн татах хүчний нөлөөгөөр аливаа бие агаарын эсэргүүцэлгүй орчинд 9.8 м/с² хурдатгалтай чөлөөтэй унадаг."
+            },
+            {
+                category: "Механик",
+                question: "Ньютоны II хуулийн зөв томьёолол аль нь вэ?",
+                options: ["F = m/a", "F = ma", "F = a/m", "F = v/t"],
+                answer: 1,
+                explanation: "Ньютоны II хуулиар биед үйлчлэх хүч нь уг биеийн масс болон хурдатгалын үржвэртэй тэнцүү байдаг (F = ma)."
+            },
+            {
+                category: "Механик",
+                question: "2 кг масстай бие 3 м/с хурдтай хөдөлж байвал кинетик энерги нь хэд вэ?",
+                options: ["3 Ж", "6 Ж", "9 Ж", "18 Ж"],
+                answer: 2,
+                explanation: "Кинетик энерги E = (m * v²) / 2 томьёогоор бодогдоно. (2 * 3²) / 2 = 18 / 2 = 9 Жоуль."
+            },
+            {
+                category: "Механик",
+                question: "Импульс хадгалагдах хууль ямар системд биелэх вэ?",
+                options: ["Нээлттэй системд", "Битүү системд", "Зөвхөн үрэлттэй үед", "Зөвхөн шингэн дотор"],
+                answer: 1,
+                explanation: "Гаднаас хүч үйлчлээгүй, эсвэл гадаад хүчнүүдийн нийлбэр тэгтэй тэнцүү байх битүү системд биеүдийн нийт импульс хадгалагддаг."
+            },
+            {
+                category: "Механик",
+                question: "Үрэлтийн хүч юунаас хамаарах вэ?",
+                options: ["Зөвхөн биеийн хурдаас", "Гадаргуугийн талбайгаас", "Гадаргуугийн барзгар байдал ба даралтын хүчээс", "Биеийн эзэлхүүнээс"],
+                answer: 2,
+                explanation: "Үрэлтийн хүч нь гадаргуугийн барзгар байдал (үрэлтийн коэффициент μ) болон гадаргууд перпендикуляр үйлчлэх даралтын хүч (N)-ээс шууд хамаарна (F = μN)."
+            },
+            {
+                category: "Механик",
+                question: "Тойргоор жигд хөдөлж буй биеийн төвд тэмүүлэх хурдатгалын чиглэл хаашаа вэ?",
+                options: ["Хурдны чиглэлийн дагуу", "Тойргийн төв рүү", "Тойргийн төвөөс гадагшаа", "Хөдөлгөөний эсрэг"],
+                answer: 1,
+                explanation: "Тойргоор хөдлөхөд хурдны хэмжээ тогтмол байсан ч чиглэл нь байнга өөрчлөгддөг бөгөөд энэхүү өөрчлөлтөөс үүдэлтэй хурдатгал үргэлж тойргийн төв рүү чиглэдэг."
+            },
+            {
+                category: "Механик",
+                question: "Ажлын нэгж юу вэ?",
+                options: ["Ватт (Вт)", "Жоуль (Ж)", "Ньютон (Н)", "Паскаль (Па)"],
+                answer: 1,
+                explanation: "Ажил нь хүч ба шилжилтийн үржвэр бөгөөд 1 Ньютон хүчээр 1 метр зайд шилжүүлэхэд хийгдэх ажлыг 1 Жоуль (Ж) гэнэ."
+            },
+            
+            // МОЛЕКУЛ ФИЗИК БА ТЕРМОДИНАМИК (20% ~ 6 асуулт)
+            {
+                category: "Молекул физик",
+                question: "Идеал хийн төлөвийн тэгшитгэл (Менделеев-Клапейрон) аль нь вэ?",
+                options: ["PV = νRT", "P/V = const", "V/T = const", "PT = νRV"],
+                answer: 0,
+                explanation: "Хийн даралт, эзэлхүүн, температурыг холбосон тэгшитгэл нь PV = νRT бөгөөд энд ν нь бодисын тоо хэмжээ, R нь универсал хийн тогтмол."
+            },
+            {
+                category: "Молекул физик",
+                question: "Изотерм процессын үед тогтмол байх хэмжигдэхүүн юу вэ?",
+                options: ["Даралт", "Эзэлхүүн", "Температур", "Дотоод энерги"],
+                answer: 2,
+                explanation: "'Изо' гэдэг нь ижил, 'терм' гэдэг нь дулаан/температур гэсэн утгатай. Иймд изотерм процесст температур (T) тогтмол байдаг."
+            },
+            {
+                category: "Молекул физик",
+                question: "Термодинамикийн 1-р хуулийн илэрхийлэл аль нь вэ?",
+                options: ["Q = ΔU + A", "Q = mcΔT", "A = Fs", "p = nkT"],
+                answer: 0,
+                explanation: "Системд өгсөн дулааны тоо хэмжээ (Q) нь системийн дотоод энергийн өөрчлөлт (ΔU) болон системийн хийсэн ажил (A)-ын нийлбэртэй тэнцүү."
+            },
+            {
+                category: "Молекул физик",
+                question: "Буцлах процесс ямар нөхцөлд явагдах вэ?",
+                options: ["Зөвхөн гадаргуугаас уурших үед", "Шингэний дотоод уурын даралт гадаад даралттай тэнцэх үед", "100°C хүрэх үед л", "Температур буурах үед"],
+                answer: 1,
+                explanation: "Шингэний зөвхөн гадаргуугаас биш, бүх эзэлхүүнээрээ ууршиж эхлэхийг буцлах гэх бөгөөд энэ нь уурын даралт гадаад орчны даралттай тэнцэх үед эхэлдэг."
+            },
+            {
+                category: "Молекул физик",
+                question: "Цельсийн 0°C хэдэн Келвинтэй тэнцүү вэ?",
+                options: ["0 K", "100 K", "273.15 K", "373.15 K"],
+                answer: 2,
+                explanation: "Абсолют температур T(K) = t(°C) + 273.15 гэж тооцогддог тул 0°C нь 273.15 K болно."
+            },
+            {
+                category: "Молекул физик",
+                question: "Хувийн дулаан багтаамжийн нэгж аль нь вэ?",
+                options: ["Ж/кг", "Ж/(кг·°C)", "Вт/м²", "Ж/с"],
+                answer: 1,
+                explanation: "1 кг масстай бодисын температурыг 1°C-аар нэмэгдүүлэхэд шаардагдах дулааныг хувийн дулаан багтаамж гэдэг тул нэгж нь Ж/(кг·°C) байна."
+            },
+
+            // ЦАХИЛГААН СОРОНЗОН (22% ~ 7 асуулт)
+            {
+                category: "Цахилгаан соронзон",
+                question: "Омын хуулийн томьёо аль нь вэ?",
+                options: ["I = U*R", "I = U/R", "U = I/R", "R = I*U"],
+                answer: 1,
+                explanation: "Гүйдлийн хүч (I) нь хүчдэл (U)-ээс шууд, эсэргүүцэл (R)-ээс урвуу хамааралтай байдаг (I = U/R)."
+            },
+            {
+                category: "Цахилгаан соронзон",
+                question: "Цахилгаан гүйдлийн хүчний нэгж юу вэ?",
+                options: ["Вольт (В)", "Ом (Ом)", "Ампер (А)", "Кулон (Кл)"],
+                answer: 2,
+                explanation: "Нэгж хугацаанд дамжуулагчийн хөндлөн огтлолоор өнгөрөх цэнэгийн хэмжээг гүйдлийн хүч гэх бөгөөд нэгж нь Ампер (А) юм."
+            },
+            {
+                category: "Цахилгаан соронзон",
+                question: "Соронзон орны индукцийн нэгж аль нь вэ?",
+                options: ["Вебер (Вб)", "Тесла (Тл)", "Генри (Гн)", "Фарад (Ф)"],
+                answer: 1,
+                explanation: "Соронзон орны хүчний шинж чанарыг илтгэгч хэмжигдэхүүн болох индукцийн нэгж нь Тесла (Тл) юм."
+            },
+            {
+                category: "Цахилгаан соронзон",
+                question: "Конденсаторын цахилгаан багтаамжийг хэрхэн тооцох вэ?",
+                options: ["C = q/U", "C = q*U", "C = U/q", "C = q²U"],
+                answer: 0,
+                explanation: "Конденсаторын багтаамж нь түүн дээр хуримтлагдсан цэнэгийг (q) хүчдэлд (U) харьцуулсан харьцаагаар тодорхойлогдоно."
+            },
+            {
+                category: "Цахилгаан соронзон",
+                question: "Лоренцийн хүч ямар биед үйлчлэх вэ?",
+                options: ["Цахилгаан оронд байгаа үл хөдлөх цэнэгт", "Соронзон оронд хөдөлж буй цэнэгтэй бөөмд", "Гэрлийн фотонд", "Цахилгаан саармаг масстай биед"],
+                answer: 1,
+                explanation: "Соронзон оронд хөдөлж буй цэнэгтэй бөөмд үйлчлэх хүчийг Лоренцийн хүч гэнэ (F = qvBsinα)."
+            },
+            {
+                category: "Цахилгаан соронзон",
+                question: "Фарадейн цахилгаан соронзон индукцийн хууль?",
+                options: ["ε = -ΔΦ/Δt", "ε = I*R", "Φ = B*S", "F = qvB"],
+                answer: 0,
+                explanation: "Битүү хүрээнд үүсэх индукцийн ЦХХ (ε) нь тэрхүү хүрээгээр нэвтрэх соронзон урсгалын өөрчлөлтийн хурдтай тэнцүү."
+            },
+            {
+                category: "Цахилгаан соронзон",
+                question: "Монгол улсын өрхийн хэрэглээний хувьсах гүйдлийн давтамж хэд байдаг вэ?",
+                options: ["60 Гц", "100 Гц", "50 Гц", "220 Гц"],
+                answer: 2,
+                explanation: "Монгол болон Европын ихэнх улсуудад цахилгаан сүлжээний стандарт давтамж 50 Гц (1 секундэд гүйдлийн чиглэл 50 удаа бүтэн өөрчлөгдөнө) байдаг."
+            },
+
+            // ХЭЛБЭЛЗЭЛ ДОЛГИОН, ДУУ (18% ~ 5 асуулт)
+            {
+                category: "Хэлбэлзэл долгион, дуу",
+                question: "Математик дүүжингийн хэлбэлзлийн үе юунаас хамаарах вэ?",
+                options: ["Дүүжингийн масс", "Утсан дүүжингийн урт ба чөлөөт уналтын хурдатгал", "Хэлбэлзлийн далайц", "Агаарын даралт"],
+                answer: 1,
+                explanation: "Математик дүүжингийн үе нь T = 2π√(l/g) томьёогоор олдох тул зөвхөн урт (l) болон чөлөөт уналтын хурдатгал (g)-аас хамаарна."
+            },
+            {
+                category: "Хэлбэлзэл долгион, дуу",
+                question: "Дууны хурд хамгийн их байх орчин аль нь вэ?",
+                options: ["Агаар (хий)", "Ус (шингэн)", "Хатуу бие", "Вакуум орчин"],
+                answer: 2,
+                explanation: "Дуу нь механик долгион бөгөөд орчны бөөмсийн мөргөлдөөнөөр дамждаг. Хатуу биед молекулууд хамгийн нягт байрладаг тул дуу хамгийн хурдан тардаг."
+            },
+            {
+                category: "Хэлбэлзэл долгион, дуу",
+                question: "Долгионы урт (λ), тархах хурд (v), давтамжийн (ν) холбоо аль нь вэ?",
+                options: ["v = λ/ν", "v = λ*ν", "λ = v*ν", "ν = v*λ"],
+                answer: 1,
+                explanation: "Долгионы хурд нь нэг үеийн хугацаанд (эсвэл 1 давтамжид) тархах зай буюу долгионы урт ба давтамжийн үржвэртэй тэнцүү байдаг (v = λ * ν)."
+            },
+            {
+                category: "Хэлбэлзэл долгион, дуу",
+                question: "Резонанс гэж юу вэ?",
+                options: ["Долгион сарних үзэгдэл", "Албадмал хэлбэлзлийн далайц огцом өсөх үзэгдэл", "Хэлбэлзэл унтрах үзэгдэл", "Долгион ойх үзэгдэл"],
+                answer: 1,
+                explanation: "Гадаад хүчний давтамж нь системийн өөрийн хувийн давтамжтай давхцах үед хэлбэлзлийн далайц огцом нэмэгдэх үзэгдлийг резонанс гэнэ."
+            },
+            {
+                category: "Хэлбэлзэл долгион, дуу",
+                question: "Цахилгаан соронзон долгион вакуумд ямар хурдтай тарах вэ?",
+                options: ["330 м/с", "3 × 10⁶ м/с", "3 × 10⁸ м/с", "Хязгааргүй хурдтай"],
+                answer: 2,
+                explanation: "Цахилгаан соронзон долгион (жишээ нь гэрэл) вакуум орчинд байгалийн хамгийн дээд хурд буюу 300,000 км/с (3 × 10⁸ м/с) хурдтай тардаг."
+            },
+
+            // ОПТИК (8% ~ 2 асуулт)
+            {
+                category: "Оптик",
+                question: "Гэрэл ойх хууль хэрхэн бичигдэх вэ?",
+                options: ["Ойн өнцөг тусгалын өнцгөөс үргэлж бага", "Тусгалын өнцөг нь ойн өнцөгтэй тэнцүү", "Гэрэл үргэлж 90 градусаар ойно", "Ойн өнцөг хугарлын илтгэгчээс хамаарна"],
+                answer: 1,
+                explanation: "Гэрэл толигор гадаргууд тусаад ойхдоо тусгалын өнцөг нь үргэлж ойн өнцөгтэйгээ тэнцүү байдаг (α = β)."
+            },
+            {
+                category: "Оптик",
+                question: "Цуглуулагч (гүдгэр) линзээр ямар дүрс үүсгэж болох вэ?",
+                options: ["Зөвхөн хуурмаг", "Зөвхөн бодит", "Бодит ба хуурмаг аль аль нь", "Зөвхөн жижгэрсэн дүрс"],
+                answer: 2,
+                explanation: "Биеийг линзний фокусаас гадна тавихад бодит, харин фокус болон линзний хооронд тавихад хуурмаг, томорсон дүрс үүсгэдэг."
+            },
+
+            // АТОМ, ЦӨМ (8% ~ 3 асуулт)
+            {
+                category: "Атом, цөм",
+                question: "Атомын цөм юунаас тогтох вэ?",
+                options: ["Протон ба электрон", "Нейтрон ба электрон", "Протон ба нейтрон", "Зөвхөн протон"],
+                answer: 2,
+                explanation: "Атомын төвд байрлах цөм нь эерэг цэнэгтэй протон болон саармаг нейтроноос тогтдог. Харин электрон нь цөмийг тойрон эргэдэг."
+            },
+            {
+                category: "Атом, цөм",
+                question: "Изотоп гэж юу вэ?",
+                options: ["Протоны тоогоор ижил, нейтроны тоогоор ялгаатай атомууд", "Массын тоо ижил атомууд", "Электроны тоо өөр боловч протон өөр атомууд", "Цацраг идэвхт бодисын ерөнхий нэр"],
+                answer: 0,
+                explanation: "Нэг элементийн атомууд боловч цөм дэх нейтроны тооноосоо хамаарч масс нь ялгаатай байхыг изотоп гэдэг."
+            },
+            {
+                category: "Атом, цөм",
+                question: "Альфа (α) задралын үед цөмөөс ямар бөөм ялгарах вэ?",
+                options: ["Электрон", "Позитрон", "Гелийн атомын цөм", "Өндөр энергитэй фотон"],
+                answer: 2,
+                explanation: "Альфа бөөм нь 2 протон, 2 нейтроноос буюу Гели (He)-ийн атомын цөмтэй яг ижил бүтэцтэй байдаг."
+            }
+        ];
+
+        // Системийн төлөв
+        let currentState = {
+            screen: 'start', // 'start', 'quiz', 'result'
+            currentQuestionIndex: 0,
+            score: 0,
+            selectedOption: null,
+            hasAnswered: false,
+            stats: {
+                "Механик": { total: 7, correct: 0 },
+                "Молекул физик": { total: 6, correct: 0 },
+                "Цахилгаан соронзон": { total: 7, correct: 0 },
+                "Хэлбэлзэл долгион, дуу": { total: 5, correct: 0 },
+                "Оптик": { total: 2, correct: 0 },
+                "Атом, цөм": { total: 3, correct: 0 }
+            }
+        };
+
+        const appContainer = document.getElementById('app');
+
+        // Дэлгэц шинэчлэх
+        function render() {
+            if (currentState.screen === 'start') {
+                appContainer.innerHTML = getStartHTML();
+            } else if (currentState.screen === 'quiz') {
+                appContainer.innerHTML = getQuizHTML();
+            } else if (currentState.screen === 'result') {
+                appContainer.innerHTML = getResultHTML();
+            }
+        }
+
+        // 1. Эхлэх дэлгэц
+        function getStartHTML() {
+            return `
+                <div class="bg-white rounded-2xl shadow-xl p-8 w-full text-center fade-in">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3094/3094943.png" alt="Physics" class="w-24 h-24 mx-auto mb-4">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-800">Физикийн ЭЕШ Бэлтгэл</h2>
+                    <p class="text-slate-600 mb-6">2026 оны албан ёсны блюпринтийн дагуу 6 агуулгын бүлгээс нийт 30 сонгох даалгавар бэлтгэлээ.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8 text-left max-w-lg mx-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <div class="text-sm"><span class="font-bold text-blue-600">24%</span> - Механик (7)</div>
+                        <div class="text-sm"><span class="font-bold text-blue-600">20%</span> - Молекул физик (6)</div>
+                        <div class="text-sm"><span class="font-bold text-blue-600">22%</span> - Цахилгаан соронзон (7)</div>
+                        <div class="text-sm"><span class="font-bold text-blue-600">18%</span> - Хэлбэлзэл долгион (5)</div>
+                        <div class="text-sm"><span class="font-bold text-blue-600">8%</span> - Оптик (2)</div>
+                        <div class="text-sm"><span class="font-bold text-blue-600">8%</span> - Атом, цөм (3)</div>
+                    </div>
+
+                    <button onclick="startQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-full transition-transform transform hover:scale-105 shadow-lg">
+                        Шалгалт эхлэх
+                    </button>
+                </div>
+            `;
+        }
+
+        // 2. Шалгалтын дэлгэц
+        function getQuizHTML() {
+            const q = questions[currentState.currentQuestionIndex];
+            const isAnswered = currentState.hasAnswered;
+            
+            let optionsHTML = '';
+            q.options.forEach((opt, index) => {
+                let btnClass = "w-full text-left p-4 rounded-xl border-2 transition-all mb-3 font-medium text-lg ";
+                
+                if (!isAnswered) {
+                    btnClass += "border-slate-200 hover:border-blue-500 hover:bg-blue-50 bg-white";
+                } else {
+                    if (index === q.answer) {
+                        btnClass += "border-green-500 bg-green-50 text-green-700"; // Зөв хариулт ногоон
+                    } else if (index === currentState.selectedOption) {
+                        btnClass += "border-red-500 bg-red-50 text-red-700"; // Буруу сонгосон бол улаан
+                    } else {
+                        btnClass += "border-slate-200 bg-slate-50 opacity-50"; // Бусад нь саарал
+                    }
+                }
+
+                optionsHTML += `<button ${isAnswered ? 'disabled' : ''} onclick="selectOption(${index})" class="${btnClass}">${String.fromCharCode(65 + index)}. ${opt}</button>`;
+            });
+
+            return `
+                <div class="bg-white rounded-2xl shadow-xl w-full p-6 sm:p-10 fade-in">
+                    <!-- Progress Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-sm font-bold text-slate-400">Асуулт ${currentState.currentQuestionIndex + 1} / 30</span>
+                        <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">${q.category}</span>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-2 mb-8">
+                        <div class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: ${((currentState.currentQuestionIndex + 1) / 30) * 100}%"></div>
+                    </div>
+
+                    <!-- Question -->
+                    <h3 class="text-xl sm:text-2xl font-bold mb-8 text-slate-800 leading-snug">${q.question}</h3>
+                    
+                    <!-- Options -->
+                    <div class="mb-6">
+                        ${optionsHTML}
+                    </div>
+
+                    <!-- Explanation Area -->
+                    ${isAnswered ? `
+                        <div class="p-5 rounded-xl mt-6 ${currentState.selectedOption === q.answer ? 'bg-green-100 border border-green-200' : 'bg-orange-50 border border-orange-200'} fade-in">
+                            <h4 class="font-bold flex items-center gap-2 mb-2 ${currentState.selectedOption === q.answer ? 'text-green-700' : 'text-orange-700'}">
+                                ${currentState.selectedOption === q.answer ? '✅ Зөв хариуллаа!' : '❌ Буруу хариуллаа!'}
+                            </h4>
+                            <p class="text-slate-700 text-sm leading-relaxed">${q.explanation}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Action Button -->
+                    <div class="mt-8 flex justify-end">
+                        ${isAnswered ? `
+                            <button onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl transition-all flex items-center gap-2">
+                                ${currentState.currentQuestionIndex === 29 ? 'Үр дүн харах' : 'Дараагийн асуулт'} →
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. Үр дүнгийн дэлгэц
+        function getResultHTML() {
+            const totalScore = currentState.score;
+            const percent = Math.round((totalScore / 30) * 100);
+            
+            let message = "";
+            let colorClass = "";
+            if (percent >= 80) { message = "Гайхалтай! Та ЭЕШ-д маш сайн бэлтгэгджээ."; colorClass = "text-green-600"; }
+            else if (percent >= 50) { message = "Дажгүй шүү! Гэхдээ зарим сэдвээ дахин давтах хэрэгтэй."; colorClass = "text-orange-500"; }
+            else { message = "Бэлтгэлээ эрчимжүүлэх шаардлагатай байна."; colorClass = "text-red-500"; }
+
+            let statsHTML = '';
+            for (const [category, data] of Object.entries(currentState.stats)) {
+                statsHTML += `
+                    <div class="flex justify-between items-center border-b border-slate-100 py-3">
+                        <span class="text-slate-700 font-medium">${category}</span>
+                        <span class="font-bold ${data.correct === data.total ? 'text-green-600' : 'text-slate-800'}">
+                            ${data.correct} / ${data.total}
+                        </span>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-2xl mx-auto text-center fade-in">
+                    <h2 class="text-3xl font-bold mb-2">Шалгалтын дүн</h2>
+                    <p class="text-slate-500 mb-8">2026 оны блюпринт загварын тест</p>
+                    
+                    <div class="w-40 h-40 mx-auto rounded-full flex items-center justify-center border-8 border-slate-50 mb-6 relative">
+                        <!-- Simple visual circle -->
+                        <div class="absolute inset-0 rounded-full border-8 border-blue-500" style="clip-path: polygon(0 0, 100% 0, 100% ${percent}%, 0 ${percent}%);"></div>
+                        <div class="z-10 flex flex-col">
+                            <span class="text-4xl font-black ${colorClass}">${percent}%</span>
+                            <span class="text-sm font-bold text-slate-400">${totalScore} / 30 оноо</span>
+                        </div>
+                    </div>
+
+                    <p class="text-lg font-medium mb-8 ${colorClass}">${message}</p>
+
+                    <div class="bg-slate-50 rounded-xl p-6 text-left mb-8">
+                        <h3 class="font-bold text-slate-800 mb-4 uppercase tracking-wider text-sm">Сэдэв тус бүрийн гүйцэтгэл:</h3>
+                        ${statsHTML}
+                    </div>
+
+                    <button onclick="restartQuiz()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-10 rounded-full transition-all">
+                        Дахин шалгалт өгөх
+                    </button>
+                </div>
+            `;
+        }
+
+        // --- Үйлдэл хянагч функцүүд ---
+
+        window.startQuiz = function() {
+            currentState.screen = 'quiz';
+            currentState.currentQuestionIndex = 0;
+            currentState.score = 0;
+            currentState.selectedOption = null;
+            currentState.hasAnswered = false;
+            
+            // Статистикийг тэглэх
+            for (let cat in currentState.stats) {
+                currentState.stats[cat].correct = 0;
+            }
+            
+            render();
+        }
+
+        window.selectOption = function(index) {
+            if (currentState.hasAnswered) return;
+            
+            currentState.selectedOption = index;
+            currentState.hasAnswered = true;
+            
+            const q = questions[currentState.currentQuestionIndex];
+            if (index === q.answer) {
+                currentState.score++;
+                currentState.stats[q.category].correct++;
+            }
+            
+            render();
+        }
+
+        window.nextQuestion = function() {
+            if (currentState.currentQuestionIndex < 29) {
+                currentState.currentQuestionIndex++;
+                currentState.selectedOption = null;
+                currentState.hasAnswered = false;
+            } else {
+                currentState.screen = 'result';
+            }
+            render();
+        }
+
+        window.restartQuiz = function() {
+            currentState.screen = 'start';
+            render();
+        }
+
+        // Анхны дуудалт
+        render();
+    </script>
+</body>
+</html>
